@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TALO — Speak less. Mean more. To a machine that already listens.</title>
+<meta name="description" content="TALO is an open spoken language designed for talking to AI: 12 letters, 111 words, (C)V syllables only, no articles, no silent letters, no filler. Humorous on the surface, dead serious underneath.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd23f'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23111'%3ET%C3%84%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#top" aria-label="TALO home">
+    <span class="logo-syl">ta</span><span class="logo-syl alt">lo</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#rules">Rules</a><a href="#grammar">Grammar</a><a href="#phrases">Phrases</a>
+    <a href="#lexicon">Lexicon</a><a href="#benchmark">Benchmark</a><a href="#learn">Learn</a>
+    <a href="#research">Research</a><a href="#contribute">Contribute</a>
+  </nav>
+  <a class="gh-btn" href="https://github.com/Timbukto/TALO" target="_blank" rel="noopener">GitHub &#8599;</a>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <p class="kicker">Terse AI Language, Oral-first &middot; v0.1 &middot; open source &middot; spoken</p>
+    <h1><span class="syl">ta</span><span class="syl alt">lo</span></h1>
+    <p class="pronounce">pronounced <strong>TAH-loh</strong> &mdash; two syllables, every letter doing a job, zero silent letters doing nothing. The acronym took longer to invent than the language takes to say.</p>
+    <p class="tagline">Speak less. Mean more.<br>To a machine that already listens.</p>
+
+    <div class="demo-card" aria-label="Flagship demonstration">
+      <div class="demo-head">
+        <span class="demo-title">The flagship (13): same instruction, two mouthfuls</span>
+        <button class="play-btn" id="heroPlay" type="button">&#9654; Hear the TALO</button>
+      </div>
+      <div class="demo-row">
+        <div class="demo-label">English</div>
+        <p class="demo-en" id="heroEn">&hellip;</p>
+        <div class="bar-wrap"><div class="bar en-bar" id="heroEnBar"></div></div>
+        <div class="demo-stats" id="heroEnStats"></div>
+      </div>
+      <div class="demo-row">
+        <div class="demo-label talo-label">TALO</div>
+        <p class="demo-talo" id="heroTalo">&hellip;</p>
+        <div class="bar-wrap"><div class="bar talo-bar" id="heroTaloBar"></div></div>
+        <div class="demo-stats" id="heroTaloStats"></div>
+      </div>
+      <p class="demo-note" id="heroNote">Loading the lexicon&hellip;</p>
+    </div>
+
+    <div class="stat-chips">
+      <span><strong>12</strong> letters</span>
+      <span><strong>111</strong> words (v0.1)</span>
+      <span><strong>0</strong> articles</span>
+      <span><strong>0</strong> silent letters</span>
+      <span><strong>0</strong> consonant clusters</span>
+      <span><strong>1</strong> vowel = <strong>1</strong> syllable, always</span>
+    </div>
+    <div class="hero-cta">
+      <a class="cta primary" href="#learn">Learn to say it (10 minutes)</a>
+      <a class="cta" href="#benchmark">See the honest benchmark</a>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" id="why">
+    <h2>The joke is serious</h2>
+    <p class="lede">TALO is funny the way a lifeboat is funny: accurate, slightly ridiculous, and built because the ship (English-to-AI dictation) is taking on water.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>1. The ceiling is real</h3>
+        <p>Across 17 languages, humans ship almost exactly the same <strong>~39 bits/second</strong> of spoken information (Coup&eacute; et al., <em>Science Advances</em>, 2019). Fast languages use light syllables; slow ones use dense ones. Nobody beats the mouth.</p>
+        <p><strong>TALO does not try to.</strong> It routes around the ceiling: the receiver is not a tired human. It is a machine with a giant context window that tolerates fragments, fills gaps, and never needs you to say &ldquo;please&rdquo; to stay friends.</p>
+      </article>
+      <article class="card">
+        <h3>2. English spends syllables on humans</h3>
+        <p>Articles, auxiliaries, do-support, agreement, politeness padding &mdash; all lovely for human-human trust, all dead weight when your listener is an LLM that understands telegraphic prompts perfectly well. TALO deletes the category. What remains is almost all signal: <code>ta suma tako i</code> &mdash; <em>say summary file this</em>.</p>
+      </article>
+      <article class="card">
+        <h3>3. Brevity codes already won</h3>
+        <p>Pilots, submariners, doctors, telegraph operators and NATO radio operators all independently invented TALO-shaped languages: tiny vocabularies, fixed frames, zero wasted syllables. TALO just writes down the pattern, tunes it for speech recognition, and gives it a name short enough to say in itself.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section class="section" id="rules">
+    <h2>The rules (all six of them)</h2>
+    <p class="lede">If you can say &ldquo;tah-loh&rdquo;, you already own 2 of the 40 syllables. The other 38 are the same trick with different letters.</p>
+    <div class="rules-grid">
+      <div class="panel">
+        <h3>12 letters. That is the whole alphabet.</h3>
+        <div id="phonemeGrid" class="phoneme-grid" aria-label="TALO phonemes"></div>
+        <p class="small">Tap any tile to hear it. Consonants are shown in their simplest syllable (ma, ta, ka, sa, la, wa, ya). <code>y</code> is the consonant in English <em>yes</em>. There is no <code>c, h, p, f, b, d, g, n, r, v</code> or <code>z</code> &mdash; every dropped letter was either acoustically confusable with a survivor (<code>p/b</code>, <code>s/z</code>) or a mouth gymnastics event (<code>th</code>).</p>
+      </div>
+      <div class="panel">
+        <h3>Exactly 40 syllables exist</h3>
+        <div id="syllableMatrix" class="syl-matrix" aria-label="All 40 TALO syllables"></div>
+        <p class="small">Every syllable is <strong>(consonant) + vowel</strong>: <code>ma me mi mo mu</code>, and never a cluster, never a tail consonant. English needs you to land <code>str</code> in <em>strengths</em> mid-word. TALO&rsquo;s hardest word-shaped object is a marble rolling down two stairs.</p>
+        <ol class="laws">
+          <li><strong>One vowel = one syllable.</strong> Count the vowels, know the length. Machines love this; so will your ASR.</li>
+          <li><strong>Vowels never shrink.</strong> English reduces unstressed vowels to a barely-there schwa and then wonders why the transcript says something entirely different. TALO keeps every vowel full-size, every time.</li>
+          <li><strong>Stress is always syllable 1.</strong> No exceptions, no dictionary. Predictable stress = predictable segmentation.</li>
+          <li><strong>No tone, no length tricks.</strong> Pitch varies with your mood, your microphone and your cold. TALO meaning survives all three.</li>
+          <li><strong>Shortest forms do the most work</strong> (Zipf&rsquo;s brevity law, weaponized): the 26 one-syllable words are pronouns, negation, questions and the core verbs.</li>
+          <li><strong>Homophones are banned in the core.</strong> The validator (<code>scripts/validate_lexicon.py</code>) rejects duplicates before they reach the page you are reading.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRAMMAR -->
+  <section class="section" id="grammar">
+    <h2>Grammar in 60 seconds</h2>
+    <p class="lede">One word order. No conjugation tables. Your AI already parsed English fragments at 3 a.m.; TALO just stops apologizing for them.</p>
+    <div class="frame" aria-label="Sentence frame">
+      <span class="frame-bit optional">ka<em>?</em></span><span class="frame-plus">+</span>
+      <span class="frame-bit optional">u<em>not</em></span><span class="frame-plus">+</span>
+      <span class="frame-bit verb">VERB</span><span class="frame-plus">+</span>
+      <span class="frame-bit">TARGET</span><span class="frame-plus">+</span>
+      <span class="frame-bit">DETAIL&hellip;</span>
+    </div>
+    <div class="cards">
+      <article class="card"><h3>Intent first</h3><p><code>ka</code> (question) and <code>si</code> (if) go first, so a streaming system knows what kind of thing you are doing after ~150&nbsp;ms instead of after &ldquo;can you please tell me whether&hellip;&rdquo;. <code>u</code> (not) hugs the verb: <code>u ti</code> = <em>don&rsquo;t send</em>.</p></article>
+      <article class="card"><h3>Zero copula</h3><p>Adjectives are predicates. <code>moto e</code> = &ldquo;you [are] wrong&rdquo;. English spends a whole verb saying nothing; TALO declines to pay. Articles: zero. Agreement: zero. Conjugation: zero. Plural: zero unless it changes the action (<code>su</code> = all).</p></article>
+      <article class="card"><h3>Fast TALO (the register you&rsquo;ll actually use)</h3><p>Drop <code>a</code> (I) and <code>e</code> (you) whenever the chat context already knows who is who &mdash; which in AI chat is always. Full form for learning and humans; fast form for speed. <button class="mini-btn" id="registerToggle" type="button">See p2 both ways</button></p><p class="register-out" id="registerOut"><code>ka e ti lita tamo kati wiyo</code> (full: 11 syllables) &rarr; <code>ti lita tamo kati wiyo</code> (fast: 9)</p></article>
+      <article class="card"><h3>Time without verb tables</h3><p>Default is now. <code>se</code> after a verb = done/already. <code>siyo</code> now, <code>yelo</code> yesterday, <code>yumo</code> tomorrow. The AI has a calendar and a context window; make it use them.</p></article>
+      <article class="card"><h3>Possession by adjacency</h3><p>Noun + owner, no &rsquo;s: <code>tamo a</code> = my name, <code>mele e</code> = your message. <code>ma</code> (have) exists for when you truly need the verb.</p></article>
+      <article class="card"><h3>Compounding for new things</h3><p>New concept = two known syllables glued: <code>weki</code> (website) is <code>we</code>+<code>ki</code>. Unknown compounds degrade gracefully: the AI guesses the recipe the way it guesses any neologism, instead of choking on an English word it has never heard either.</p></article>
+    </div>
+  </section>
+
+  <!-- PHRASES -->
+  <section class="section" id="phrases">
+    <h2>Phrasebook: say these first</h2>
+    <p class="lede">Thirteen starter sentences, each with recording, word-by-word gloss, and its score. Yes, TALO loses some of these. They are in here anyway &mdash; a benchmark that only shows wins is marketing, and marketing is what got us English.</p>
+    <div id="phraseList" class="phrase-list"><p class="loading">Loading phrases&hellip;</p></div>
+  </section>
+
+  <!-- LEXICON -->
+  <section class="section" id="lexicon">
+    <h2>The lexicon (every word, with sound)</h2>
+    <p class="lede">111 words. English needed ~170,000 dictionary headwords and still argues about tomatoes. Tap &#9654; on any word: the recording speaks it syllable-by-syllable, classroom style.</p>
+    <div class="lex-tools">
+      <input id="lexSearch" type="search" placeholder="Search TALO or English&hellip; (try: cat, fix, want)" aria-label="Search lexicon">
+      <div id="lexFilters" class="filter-row" role="group" aria-label="Category filter"></div>
+      <span id="lexCount" class="lex-count"></span>
+    </div>
+    <div id="lexGrid" class="lex-grid"></div>
+  </section>
+
+  <!-- BENCHMARK -->
+  <section class="section" id="benchmark">
+    <h2>Benchmark lab (receipts, not vibes)</h2>
+    <p class="lede">TALO syllables are exact: one vowel = one syllable, no estimator required. English syllables below use a vowel-group estimator, marked with *. Times assume the same syllable rate for both languages &mdash; the conservative assumption, since TALO&rsquo;s claim that (C)V syllables articulate faster is <strong>hypothesis H1</strong>, unproven until someone runs the study (protocol below).</p>
+    <div class="bench-controls">
+      <label>Syllable rate for time estimates:
+        <input id="rateSlider" type="range" min="4" max="9" step="0.1" value="6.6">
+        <output id="rateOut">6.6 syllables/sec</output>
+      </label>
+      <span class="small">(6.63/s is the cross-language mean from Coup&eacute; et al. 2019 &mdash; the honest default, pre-loaded for you.)</span>
+    </div>
+    <div class="table-wrap"><table id="benchTable" class="bench-table">
+      <thead><tr><th>#</th><th>English</th><th>EN syl*</th><th>TALO</th><th>TA syl</th><th>Words EN&rarr;TA</th><th>&Delta; syllables</th><th>Est. time EN</th><th>Est. time TA</th></tr></thead>
+      <tbody id="benchBody"></tbody>
+    </table></div>
+    <div class="panel" style="margin-top:1rem">
+      <h3>Efficiency &harr; learnability: both numbers, live from the lexicon</h3>
+      <p class="small" id="learnCurvePanel">Computing the learning curve&hellip;</p>
+      <p class="small">The tax: short words in a 12-letter system necessarily have many one-letter neighbours (<span id="confuseCount">computing</span> of 111 words). Vowels are maximally spaced so ears usually survive what edit-distance predicts — <em>usually</em> is doing work in that sentence, which is why the vowel-only pronouns are experiment E2, not a settled victory. Full ledger: <code>EXPERIMENTS.md</code> in the repo. Rule: no future &ldquo;optimisation&rdquo; merges unless it saves syllables <em>and</em> holds day-7 human recall. Fast <em>and</em> learnable, or it doesn&rsquo;t ship.</p>
+    </div>
+    <div class="cards">
+      <article class="card warn"><h3>Where TALO loses (kept on purpose)</h3><p id="losersList">Computing&hellip;</p><p>Ultra-short commands are already compressed in English. TALO&rsquo;s edge compounds with length, politeness and subordination &mdash; exactly the parts of a prompt that waste your breath. Anyone selling you a language that wins at <em>&ldquo;fix bug&rdquo;</em> is selling you a longer word for <em>fix bug</em>.</p></article>
+      <article class="card"><h3>Where the seconds go</h3><p>Typing averages ~52 wpm; speaking English, ~150&ndash;196 wpm. TALO attacks the remaining gap three ways: fewer words per intent (every phrase above), shorter words (2&ndash;4 letters), and intent-first order so the AI can start working while you are still talking. Effective intent-per-minute is the metric that matters; raw syllables are just the receipt.</p></article>
+      <article class="card"><h3>Test it yourself (protocol v0.1)</h3><p>1) Learn the 26 monosyllables (10 min, below). 2) Read the 13 phrases aloud, timed, EN vs TALO, 3 runs each. 3) Dictate a real 30-second instruction to your AI both ways; photograph both transcripts and both clocks. 4) Open an issue with your numbers. Aggregated results become the v0.2 benchmark &mdash; including the losses.</p></article>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="section" id="learn">
+    <h2>Learn it: the 10-minute version</h2>
+    <div class="rules-grid">
+      <div class="panel">
+        <h3>Step 1 &mdash; the 26 load-bearing words</h3>
+        <p class="small">Master these and the phrasebook opens. Everything else is vocabulary you can look up while talking (your listener is a machine; it will wait).</p>
+        <div id="coreGrid" class="core-grid"></div>
+      </div>
+      <div class="panel">
+        <h3>Step 2 &mdash; assemble your own</h3>
+        <p class="small">This is a <strong>phrasebook assembler</strong>, not a translator: it builds TALO from intent templates you choose. (It will never pretend to understand free English. That honesty is a feature; machine translation theatre is how languages die.)</p>
+        <form id="builder" class="builder">
+          <label>Intent verb
+            <select id="bVerb">
+              <option value="ta">ta &mdash; say / write</option>
+              <option value="tu">tu &mdash; do / make</option>
+              <option value="ti">ti &mdash; show / send</option>
+              <option value="masi">masi &mdash; fix</option>
+              <option value="teta">teta &mdash; check / test</option>
+              <option value="tosi">tosi &mdash; translate / convert</option>
+              <option value="yaso">yaso &mdash; explain</option>
+              <option value="suma">suma &mdash; summarize</option>
+            </select></label>
+          <label>Topic
+            <select id="bTopic">
+              <option value="tako i">tako i &mdash; this file</option>
+              <option value="muli sowu sosi toki">muli sowu sosi toki &mdash; a short story about a dog</option>
+              <option value="lita tamo kati">lita tamo kati &mdash; a list of cat names</option>
+              <option value="weki">weki &mdash; a website</option>
+              <option value="musi">musi &mdash; the bug</option>
+              <option value="liti i">liti i &mdash; this book</option>
+            </select></label>
+          <label class="check"><input type="checkbox" id="bQ"> Ask as a question (<code>ka&hellip;?</code>)</label>
+          <label class="check"><input type="checkbox" id="bNot"> Negate it (<code>u&hellip;</code>)</label>
+          <label class="check"><input type="checkbox" id="bFunny"> Make it funny (<code>wiyo</code>)</label>
+          <label class="check"><input type="checkbox" id="bSerious"> Make it serious (<code>selu</code>)</label>
+          <label class="check"><input type="checkbox" id="bShort"> Keep it short (<code>sowu</code>)</label>
+          <div class="builder-out">
+            <div class="builder-talo" id="builderOut">ta suma tako i</div>
+            <div class="builder-meta" id="builderMeta"></div>
+            <button type="button" class="play-btn" id="builderPlay">&#9654; Hear it</button>
+          </div>
+        </form>
+        <h3>Step 3 &mdash; flashcards</h3>
+        <div class="flashcard" id="flashcard">
+          <div class="fc-front" id="fcWord">ta</div>
+          <button type="button" class="mini-btn" id="fcFlip">Show meaning</button>
+          <button type="button" class="mini-btn" id="fcHear">&#9654; Hear</button>
+          <button type="button" class="mini-btn" id="fcNext">Next word</button>
+          <div class="fc-back" id="fcGloss" hidden></div>
+        </div>
+        <p class="small">Experimental, therapist-approved chaos: <button type="button" class="mini-btn" id="asrBtn">Say it back to your microphone</button> <span id="asrOut">Speech recognition is trained on English, so expect it to hear &ldquo;tah&rdquo; as &ldquo;top&rdquo;. That failure is literally research finding #4: ASR needs TALO-shaped training data (v0.2 roadmap).</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="section" id="research">
+    <h2>Research notes (the dead-serious part)</h2>
+    <div class="cards">
+      <article class="card"><h3>~39 bits/sec, everywhere</h3><p>Coup&eacute;, Oh, Pellegrino &amp; Marsico (2019), <em>Science Advances</em>: 17 languages, syllable rate 5&ndash;8 bits/syllable inversely traded against speed, converging on ~39 bits/s. TALO&rsquo;s response: change the receiver (shared context, no small talk), not the mouth.</p></article>
+      <article class="card"><h3>Zipf&rsquo;s brevity law</h3><p>Frequent forms shrink (Zipf 1945; Bentz et al. 2016). TALO assigns the 1-syllable forms to the highest-frequency prompt functions on purpose, instead of waiting 3,000 years for erosion to do it.</p></article>
+      <article class="card"><h3>Tiny inventories work</h3><p>Rotokas runs on 11 phonemes; Hawaiian on ~13; Toki Pona teaches ~120 words total. Small inventories force compositionality &mdash; which is exactly what a pattern-matching listener is good at exploiting.</p></article>
+      <article class="card"><h3>Speaking already beat typing</h3><p>Ruan et al. found dictation ~153 wpm vs ~52 wpm keyboard (2.93&times;); conversation measures 150&ndash;196 wpm. TALO&rsquo;s job is not to beat typing again &mdash; it is to stop wasting the voice advantage on articles.</p></article>
+      <article class="card"><h3>ASR is the bottleneck nobody budgets for</h3><p>Whisper-class systems err most on rapid, reduced, out-of-distribution speech. English vowel reduction is an ASR tax. (C)V syllables with full vowels and fixed stress are the friendliest possible input shape &mdash; hypothesis H2, testable with a fine-tuning run.</p></article>
+      <article class="card"><h3>Testable hypotheses (v0.1 &rarr; v0.2)</h3><p><strong>H1:</strong> (C)V-only speech sustains a higher syllable rate than English at equal intelligibility. <strong>H2:</strong> TALO transcripts from current ASR have lower word-error rate than English transcripts of the same intent. <strong>H3:</strong> LLMs execute TALO intents at parity with English when given the lexicon as context. Each gets a protocol; results, including nulls, get published here.</p></article>
+    </div>
+    <p class="small refs">Key sources: Coup&eacute; et al. 2019, <em>Science Advances</em> 5(9) eaaw2594 &middot; Pellegrino, Coup&eacute; &amp; Marsico 2011, <em>Language</em> 87(3) &middot; Zipf 1945; Bentz et al. 2016 (brevity-law universal) &middot; Robinson 2006 (Rotokas phoneme inventory) &middot; Ruan et al. 2017 (speech vs. keyboard input) &middot; Brysbaert 2019 (reading rates) &middot; Toki Pona project (minimal lexicon precedent) &middot; OpenAI Whisper (ASR robustness &amp; WER variation). Full notes: <code>RESEARCH.md</code> in the repo.</p>
+  </section>
+
+  <!-- CONTRIBUTE -->
+  <section class="section" id="contribute">
+    <h2>Kickstart it. Break it. Improve it.</h2>
+    <p class="lede">TALO v0.1 is a starting gun, not a scripture. The fastest way to help: record yourself, propose a word that breaks a rule on purpose (and argue well), or run the benchmark protocol and publish your losses.</p>
+    <div class="cards">
+      <article class="card"><h3>Add a word (60-second version)</h3><p>1) Must spell with the 12 letters, parse as (C)V syllables, and not duplicate or squat on a reserved monosyllable. 2) Run <code>python scripts/validate_lexicon.py</code> &mdash; it is the bouncer. 3) Say why this concept, why this form, and what it replaces in an English prompt. Full rules: <code>CONTRIBUTING.md</code>.</p></article>
+      <article class="card"><h3>Recordings wanted</h3><p>Native speakers: none yet (statistically thriving). Human recordings of the phrasebook &mdash; any accent, any microphone &mdash; are the scarcest resource in the project and the most valuable. Phone voice notes welcome; this is research infrastructure, not a studio.</p></article>
+      <article class="card"><h3>Open threads</h3><p>One-syllable numbers from the reserved pile (current two-syllable numbers are TALO&rsquo;s known embarrassment: counting to ten takes 20 syllables). ASR fine-tune corpus. A second, independent benchmark replication. The eternal question of what to call a smartphone.</p></article>
+    </div>
+    <div class="hero-cta">
+      <a class="cta primary" href="https://github.com/Timbukto/TALO/issues/new?title=%5BTALO%5D%20&labels=word-proposal&body=Word%3A%0AEnglish%20it%20replaces%3A%0AWhy%20this%20form%3A%0AExample%20sentence%3A" target="_blank" rel="noopener">Propose a word</a>
+      <a class="cta" href="https://github.com/Timbukto/TALO/issues/new?labels=benchmark&title=%5Bbenchmark%5D%20my%20timings" target="_blank" rel="noopener">Submit timings</a>
+      <a class="cta" href="https://github.com/Timbukto/TALO" target="_blank" rel="noopener">Star / fork the repo</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><span class="logo-syl">ta</span><span class="logo-syl alt">lo</span> &mdash; speak less, mean more. English version of this sentence: 37 syllables. TALO version: <code>ta lo</code> (2), having already said everything.</p>
+  <p class="small">Open source (MIT code &amp; site; lexicon CC-BY-SA 4.0). No native speakers were harmed in the making of this language; there are barely any. If your AI starts answering in TALO unprompted, that is not a bug we can fix, and honestly, is it even a bug?</p>
+  <p class="small">Built as a public experiment. <a href="https://github.com/Timbukto/TALO" target="_blank" rel="noopener">Repository</a> &middot; <a href="https://github.com/Timbukto/TALO/issues/new" target="_blank" rel="noopener">Issues &amp; contributions</a></p>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
