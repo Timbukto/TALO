@@ -1,6 +1,8 @@
 # TALO audio generator (Windows SAPI).
 # TALO vowels are respelled for an English voice so Zira says /a/ as "ah",
-# /e/ as "eh", /i/ as "ih", /o/ as "oh", /u/ as "oo" instead of letter names.
+# /e/ as "eh", /i/ as "ee", /o/ as "oh", /u/ as "oo" instead of letter names.
+# ("ee", not "ih": "ih" is dictionary-respelling for /I/ as in "bit", and a
+#  real TTS reads standalone "ih" as the two letter names I-H.)
 # Word files are spoken syllable-by-syllable (classroom speed).
 # Phrase files are spoken as one natural utterance.
 $ErrorActionPreference = "Stop"
@@ -8,7 +10,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $lex = Get-Content -Raw -Encoding UTF8 (Join-Path $root "data\lexicon.json") | ConvertFrom-Json
 Add-Type -AssemblyName System.Speech
 
-$vowelMap = @{ a = "ah"; e = "eh"; i = "ih"; o = "oh"; u = "oo" }
+$vowelMap = @{ a = "ah"; e = "eh"; i = "ee"; o = "oh"; u = "oo" }
 function Respell([string]$word) {
     $out = ""
     foreach ($ch in $word.ToCharArray()) {

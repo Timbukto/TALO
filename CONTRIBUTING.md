@@ -48,7 +48,8 @@ Native speakers: currently zero (statistically thriving). The most valuable cont
 to the project is a human voice saying `docs/audio/phrases/p1.wav`-style sentences —
 any accent, any room. Same filenames, better microphone trumps our text-to-speech robot
 (`scripts/generate_audio.ps1` documents the respelling trick: TALO vowels are synthesized
-as `ah/eh/ih/oh/oo` so an English voice doesn't read letter names).
+as `ah/eh/ee/oh/oo` so an English voice doesn't read letter names — `ee`, not `ih`:
+`ih` is respelling-speak for the /ɪ/ in *bit* and a real TTS reads it as I-H).
 
 ## Ground rules
 

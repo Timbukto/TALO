@@ -16,7 +16,7 @@ function englishSyllables(text) { // labelled estimate, mirrors scripts/validate
   return total;
 }
 
-const VOWEL_RESPELL = { a: "ah", e: "eh", i: "ih", o: "oh", u: "oo" };
+const VOWEL_RESPELL = { a: "ah", e: "eh", i: "ee", o: "oh", u: "oo" };
 const respellWord = (w) => w.replace(/[aeiou]/g, (v) => VOWEL_RESPELL[v] || v);
 function speakRespell(text) {
   if (!("speechSynthesis" in window)) return;
