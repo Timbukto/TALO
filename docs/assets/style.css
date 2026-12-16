@@ -22,6 +22,9 @@ code { background: #10121a; border: 1px solid var(--line); border-radius: 6px; p
 .hero h1 .syl.alt { background: var(--teal); border-radius: 0 0.18em 0.18em 0; }
 .pronounce { color: var(--muted); max-width: 640px; margin: 0.6rem auto 0; }
 .tagline { font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 800; line-height: 1.25; margin: 1.4rem 0 1.8rem; }
+.funny-tagline { margin: -1.1rem 0 1.8rem; color: var(--accent); font-style: italic; font-size: 1.05rem; }
+.funny-tagline span { color: var(--muted); font-size: 0.9rem; }
+.funny-tagline .talo-example { display: block; margin-top: 0.35rem; font-style: normal; font-size: 0.95rem; }
 .demo-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; text-align: left; max-width: 860px; margin: 0 auto; }
 .demo-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
 .demo-title { font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }

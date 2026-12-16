@@ -168,4 +168,7 @@ Code & site: MIT. Lexicon & docs text: CC-BY-SA 4.0. See [`LICENSE`](LICENSE).
 
 ---
 
+**TALO — the AI language that makes no mistakes!** *(All mistakes are the speaker's.)*
+In TALO: `u tu musi` — *not make error* (`u` not · `tu` make · `musi` error; plural is zero, so the one form covers mistake/mistakes). Full boast: `talo u tu musi`.
+
 *salu.* — hello costs two syllables. In Fast TALO you may skip it. The AI does not have feelings about this. Probably.
