@@ -38,6 +38,10 @@ code { background: #10121a; border: 1px solid var(--line); border-radius: 6px; p
 .talo-bar { background: var(--teal); }
 .demo-stats { font-size: 0.85rem; color: var(--muted); margin-top: 0.35rem; }
 .demo-note { color: var(--muted); font-size: 0.92rem; margin: 0.7rem 0 0; }
+.hero-art { margin: 1.6rem auto 0; max-width: 860px; }
+.hero-art img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.hero-art figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 0.6rem; }
+.accent-word { color: #9aa5ff; }
 .stat-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 1.6rem auto 0; max-width: 800px; }
 .stat-chips span { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.9rem; font-size: 0.9rem; }
 .stat-chips strong { color: var(--accent); }

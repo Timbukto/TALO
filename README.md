@@ -8,6 +8,10 @@ Pronounced **TAH-loh**. Two syllables. Every letter earns its keep, which is mor
 
 Humorous on the surface. Dead serious underneath.
 
+![Day 1 of talking to AI faster than English — Milo teaches a TALO Basics lesson on a voice-chat whiteboard ("ta suma tako i — 12 letters. 111 words.") while Zara asks "ka?", Kenji says "u ta lo", Priya says "sa!", Leo says "moto e", and Aisha wonders if that's really it.](docs/assets/talo-day1.jpg)
+
+*Lesson 1: don't panic (yet).* — `ka?` (question?) · `u ta lo` (don't say more) · `sa!` (correct!) · `moto e` (you're wrong)
+
 ---
 
 ## Why not just dictate English faster?
@@ -138,6 +142,7 @@ H3 LLM intent execution at parity when given the lexicon. Protocols and your tim
 data/lexicon.json          canonical lexicon + phrasebook (single source of truth)
 docs/                      GitHub Pages site (zero build step, zero dependencies)
   index.html  assets/style.css  assets/app.js  assets/lexicon.json (mirror — validator enforces sync)
+  assets/talo-day1.jpg       "Day 1" voice-chat lesson illustration (README + site hero)
   audio/words/*.wav        111 word recordings (classroom-speed syllables)
   audio/phrases/*.wav      13 phrase recordings
 scripts/validate_lexicon.py   the bouncer: alphabet, (C)V law, duplicates, reserved syllables, benchmark
