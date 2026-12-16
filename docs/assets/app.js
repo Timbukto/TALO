@@ -30,7 +30,8 @@ function speakRespell(text) {
   u.lang = "en-US"; u.rate = 0.92;
   speechSynthesis.cancel(); speechSynthesis.speak(u);
 }
-function playFile(path) { const a = new Audio(path); a.play().catch(() => {}); }
+const AUDIO_CACHE_BUST = "?v=3"; // bump when recordings change, so browsers don't serve stale audio
+function playFile(path) { const a = new Audio(path.includes("?") ? path : path + AUDIO_CACHE_BUST); a.play().catch(() => {}); }
 const fmtPct = (en, ta) => Math.round(100 * (1 - ta / en));
 
 let DATA = null; let RATE = 6.6;
