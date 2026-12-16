@@ -36,14 +36,15 @@ let DATA = null; let RATE = 6.6;
 function renderPhonemes(meta) {
   const grid = $("#phonemeGrid"); if (!grid) return;
   const hints = { m: "ma \u2014 mama", t: "ta \u2014 crisp t", k: "ka \u2014 sky-k", s: "sa \u2014 hiss", l: "la \u2014 sing", w: "wa \u2014 water", y: "ya \u2014 yes" };
-  const vowelHints = { a: "father", e: "bet", i: "machine (short)", o: "go", u: "flute" };
+  const vowelHints = { a: "father", e: "bet", i: "machine", o: "go", u: "flute" };
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
   let html = "";
   for (const [c, hint] of Object.entries(meta.consonants)) {
     const syl = c + "a";
-    html += `<button type="button" class="phoneme-tile" data-speak="${respellWord(syl)}"><span class="ph">${c}</span><span class="ph-hint">${hint}</span></button>`;
+    html += `<button type="button" class="phoneme-tile" data-speak="${respellWord(syl)}" title="${esc(hint)}"><span class="ph">${c}</span><span class="ph-hint">${hints[c] || hint}</span></button>`;
   }
   for (const [v, hint] of Object.entries(meta.vowels)) {
-    html += `<button type="button" class="phoneme-tile" data-speak="${VOWEL_RESPELL[v]}"><span class="ph ph-vowel">${v}</span><span class="ph-hint">${hint}</span></button>`;
+    html += `<button type="button" class="phoneme-tile" data-speak="${VOWEL_RESPELL[v]}" title="${esc(hint)}"><span class="ph ph-vowel">${v}</span><span class="ph-hint">${vowelHints[v] || hint}</span></button>`;
   }
   grid.innerHTML = html;
   grid.querySelectorAll("[data-speak]").forEach((b) => b.addEventListener("click", () => {
