@@ -17,7 +17,9 @@ function englishSyllables(text) { // labelled estimate, mirrors scripts/validate
 }
 
 const VOWEL_RESPELL = { a: "ah", e: "eh", i: "ee", o: "oh", u: "oo" };
-const respellWord = (w) => w.replace(/[aeiou]/g, (v) => VOWEL_RESPELL[v] || v);
+// "koh" gets letter-spelled (KAY-OH) by some voices; "koe" parses as one /ko/ syllable.
+const SYLLABLE_RESPELL = { ko: "koe" };
+const respellWord = (w) => SYLLABLE_RESPELL[w] || w.replace(/[aeiou]/g, (v) => VOWEL_RESPELL[v] || v);
 function speakRespell(text) {
   if (!("speechSynthesis" in window)) return;
   const tokens = text.split(/\s+/).filter(Boolean).map((t) => {

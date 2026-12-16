@@ -49,7 +49,9 @@ to the project is a human voice saying `docs/audio/phrases/p1.wav`-style sentenc
 any accent, any room. Same filenames, better microphone trumps our text-to-speech robot
 (`scripts/generate_audio.ps1` documents the respelling trick: TALO vowels are synthesized
 as `ah/eh/ee/oh/oo` so an English voice doesn't read letter names — `ee`, not `ih`:
-`ih` is respelling-speak for the /ɪ/ in *bit* and a real TTS reads it as I-H).
+`ih` is respelling-speak for the /ɪ/ in *bit* and a real TTS reads it as I-H. Zira also
+letter-spells `koh`/`keh`/`seh`, so those three syllables are SSML phoneme overrides in the
+generator — and `ko` respells to `koe` in the browser).
 
 ## Ground rules
 
